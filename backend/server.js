@@ -11,6 +11,13 @@ mongoose.connect(mongoUri, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
+
+import authRoutes from './routes/auth.js';
+import reminderRoutes from './routes/reminders.js';
+
+app.use('/api/auth', authRoutes);
+app.use('/api/reminders', reminderRoutes);
+
 // Simple test route
 app.get('/', (req, res) => {
   res.send('Zapify backend running!');
