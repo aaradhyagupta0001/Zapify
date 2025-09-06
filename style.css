@@ -1,0 +1,284 @@
+select {
+    padding: 0.7rem 1rem;
+    border: 1px solid #e0c3fc;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    background: #f8fafc;
+    margin-bottom: 0.5rem;
+    outline: none;
+    transition: border 0.2s;
+}
+select:focus {
+    border: 1.5px solid #a078ff;
+}
+
+#search-input, #search-tab-input {
+    padding: 0.7rem 1rem;
+    border: 1px solid #e0c3fc;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    background: #f8fafc;
+    outline: none;
+    margin-bottom: 1rem;
+    transition: border 0.2s;
+}
+#search-input:focus, #search-tab-input:focus {
+    border: 1.5px solid #a078ff;
+}
+
+#done-list li {
+    background: #d1ffd6;
+    color: #2e7d32;
+    text-decoration: line-through;
+}
+
+/* Dark mode toggle switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+.switch input {display:none;}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    border-radius: 28px;
+    transition: .4s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+input:checked + .slider {
+    background-color: #a078ff;
+}
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+body.dark-mode, .main-content.dark-mode, .tab-content.dark-mode {
+    background: #232136 !important;
+    color: #f8fafc !important;
+}
+.navbar.dark-mode, .tab-content.dark-mode, .main-content.dark-mode {
+    background: #232136 !important;
+    color: #f8fafc !important;
+    box-shadow: 0 2px 12px rgba(80, 60, 120, 0.20);
+}
+.tab-btn.dark-mode, .auth-btn.dark-mode {
+    background: #393264 !important;
+    color: #f8fafc !important;
+    border-color: #a078ff !important;
+}
+.tab-btn.dark-mode.active, .auth-btn.dark-mode.active {
+    background: #a078ff !important;
+    color: #fff !important;
+}
+input.dark-mode, select.dark-mode, #search-input.dark-mode, #search-tab-input.dark-mode {
+    background: #393264 !important;
+    color: #f8fafc !important;
+    border-color: #a078ff !important;
+}
+button.dark-mode, .delete-btn.dark-mode {
+    background: #a078ff !important;
+    color: #fff !important;
+}
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0c3fc 100%);
+    min-height: 100vh;
+}
+
+body {
+    min-height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+.navbar {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(160, 120, 255, 0.10);
+    padding: 0.5rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    height: 64px;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #a078ff;
+    letter-spacing: 1px;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tab-btn {
+    background: #f3e8ff;
+    color: #a078ff;
+    border: none;
+    border-radius: 0.7rem 0.7rem 0 0;
+    padding: 0.5rem 1.1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    outline: none;
+}
+.tab-btn:focus, .tab-btn.active {
+    background: #a078ff;
+    color: #fff;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 0.5rem;
+}
+.auth-btn {
+    background: #fff;
+    color: #a078ff;
+    border: 1.5px solid #a078ff;
+    border-radius: 0.7rem;
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    outline: none;
+}
+.auth-btn:focus, .auth-btn.active {
+    background: #a078ff;
+    color: #fff;
+}
+
+.main-content {
+    margin-top: 80px;
+    width: 100vw;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.tab-content {
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px rgba(160, 120, 255, 0.12);
+    padding: 2rem 2.5rem;
+    min-width: 340px;
+    max-width: 480px;
+    width: 100%;
+    margin-bottom: 2rem;
+    min-height: 300px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+input[type="text"],
+input[type="time"],
+input[type="password"] {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e0c3fc;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    outline: none;
+    background: #f8fafc;
+    transition: border 0.2s;
+}
+input[type="text"]:focus,
+input[type="time"]:focus,
+input[type="password"]:focus {
+    border: 1.5px solid #a078ff;
+}
+
+button[type="submit"] {
+    background: #a078ff;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+button[type="submit"]:hover {
+    background: #c3a3ff;
+}
+
+#reminder-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#reminder-list li {
+    background: #f3e8ff;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(160, 120, 255, 0.06);
+}
+.delete-btn {
+    background: #ffb4b4;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.delete-btn:hover {
+    background: #ff6b6b;
+}
+
+@media (max-width: 700px) {
+    .main-content {
+        margin-top: 90px;
+    }
+    .tab-content {
+        padding: 1.2rem 0.5rem;
+        min-width: 90vw;
+        max-width: 98vw;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 0.5rem 0.5rem;
+    }
+    .logo {
+        margin-bottom: 0.5rem;
+    }
+}

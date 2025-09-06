@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Remind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Daily Remind</div>
+        <div class="nav-tabs">
+            <button class="tab-btn" data-tab="reminders" id="reminders-tab" autofocus>Reminders</button>
+            <button class="tab-btn" data-tab="edit">Edit</button>
+            <button class="tab-btn" data-tab="recurring">Recurring</button>
+            <button class="tab-btn" data-tab="sound">Sound</button>
+            <button class="tab-btn" data-tab="categories">Categories</button>
+            <button class="tab-btn" data-tab="done">Done</button>
+            <button class="tab-btn" data-tab="search">Search</button>
+            <button class="tab-btn" data-tab="dark">Dark Mode</button>
+        </div>
+        <div class="auth-tabs">
+            <button class="auth-btn" id="login-tab">Login</button>
+            <button class="auth-btn" id="signup-tab">Sign Up</button>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="tab-content" id="reminders-content">
+            <form id="reminder-form">
+                <input type="text" id="reminder-text" placeholder="Add recipe or medicine..." required>
+                <input type="time" id="reminder-time" required>
+                <select id="reminder-category">
+                    <option value="Medicine">Medicine</option>
+                    <option value="Recipe">Recipe</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select id="reminder-recurring">
+                    <option value="none">One Time</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                </select>
+                <button type="submit">Add Reminder</button>
+            </form>
+            <input type="text" id="search-input" placeholder="Search reminders..." style="margin-bottom:1rem;width:100%;">
+            <ul id="reminder-list"></ul>
+        </div>
+        <div class="tab-content" id="edit-content" style="display:none;">
+            <ul id="edit-list"></ul>
+        </div>
+        <div class="tab-content" id="recurring-content" style="display:none;">
+            <ul id="recurring-list"></ul>
+        </div>
+        <div class="tab-content" id="sound-content" style="display:none;">
+            <label><input type="checkbox" id="sound-toggle" checked> Enable sound for notifications</label>
+            <button id="play-sound-btn" style="margin-top:1rem;">Test Sound</button>
+        </div>
+        <div class="tab-content" id="categories-content" style="display:none;">
+            <ul id="categories-list"></ul>
+        </div>
+        <div class="tab-content" id="done-content" style="display:none;">
+            <ul id="done-list"></ul>
+        </div>
+        <div class="tab-content" id="search-content" style="display:none;">
+            <input type="text" id="search-tab-input" placeholder="Search reminders..." style="width:100%;margin-bottom:1rem;">
+            <ul id="search-list"></ul>
+        </div>
+        <div class="tab-content" id="dark-content" style="display:none;">
+            <label class="switch">
+                <input type="checkbox" id="dark-mode-toggle">
+                <span class="slider"></span>
+            </label>
+            <span style="margin-left:1rem;">Toggle Dark Mode</span>
+        </div>
+        <div class="tab-content" id="login-content" style="display:none;">
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div class="tab-content" id="signup-content" style="display:none;">
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <input type="text" id="signup-username" placeholder="Username" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
